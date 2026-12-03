@@ -5,7 +5,7 @@ import '@/styles/globals.css'
 export const metadata: Metadata = {
   title: { default: 'Nicco Park — Ride. Splash. Strike.', template: '%s · Nicco Park' },
   description:
-    "Kolkata's biggest day out: the Dry Park, Wet-O-Wild water park, Super Bowl bowling and, soon, Snow Park. Book tickets online from ₹400.",
+    "Kolkata's biggest day out: the Dry Park, Wet-O-Wild water park, Super Bowl bowling and Snow Park. Book tickets online from ₹480.",
   icons: { icon: '/images/logo.png' },
 }
 

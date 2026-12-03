@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates('/', lang),
     title: { absolute: page?.meta?.title || `Nicco Park — ${t('Ride. Splash. Strike.')}` },
-    description: page?.meta?.description || t("Kolkata's biggest day out: the Dry Park, Wet-O-Wild water park, Super Bowl bowling and, soon, Snow Park. Book tickets online from ₹400."),
+    description: page?.meta?.description || t("Kolkata's biggest day out: the Dry Park, Wet-O-Wild water park, Super Bowl bowling and Snow Park. Book tickets online from ₹480."),
     ...pageMetadata(page?.meta),
   }
 }

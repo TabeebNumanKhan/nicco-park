@@ -155,6 +155,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
       includes: tk.includes.map((text) => ({ text })),
       excludes: tk.excludes.map((text) => ({ text })),
       fastTrack: tk.fastTrack,
+      choose: tk.choose,
       order: i,
     })
     ticketIds[tk.id] = doc.id
@@ -317,7 +318,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
   await updateGlobal('assistant', {
     enabled: true,
     provider: 'faq',
-    suggestions: [{ text: 'What are the opening hours?' }, { text: 'What does the Parks Package include?' }, { text: 'Do children need a ticket?' }, { text: 'Can I change my date?' }],
+    suggestions: [{ text: 'What are the opening hours?' }, { text: 'What do the combo tickets include?' }, { text: 'Do children need a ticket?' }, { text: 'Can I change my date?' }],
   })
   await updateGlobal('bowling', { rates: bowlRates, laneTimes: laneTimes.map((time) => ({ time })) })
 
@@ -352,7 +353,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
     layout: homeLayout({ slides, mosaic, videoPoster: (await mediaId({ url: '/images/hero.jpg', alt: 'Aerial view of the park' })) ?? undefined, ticker: TICKER, highlights: eventIds.filter((_, i) => highlightNames.has(events[i].name)), crews: crewIds }),
     meta: {
       title: 'Nicco Park — Ride. Splash. Strike.',
-      description: "Kolkata's biggest day out: the Dry Park, Wet-O-Wild water park, Super Bowl bowling and, soon, Snow Park. Book tickets online from ₹400.",
+      description: "Kolkata's biggest day out: the Dry Park, Wet-O-Wild water park, Super Bowl bowling and Snow Park. Book tickets online from ₹480.",
     },
   })
 

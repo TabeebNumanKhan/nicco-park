@@ -6,6 +6,7 @@ import { media } from '@/content/media'
 import { ecommerce, gaEvent, type Item, setUserData } from '@/lib/analytics'
 import { attribution, track } from '@/lib/attribution'
 import { provider, useCart } from '@/lib/booking/cart-context'
+import { ticketLabel } from '@/lib/booking/pricing'
 import type { Contact, PaymentMethod } from '@/lib/booking/types'
 import { useLang } from '@/i18n/LangProvider'
 import { useSiteData } from '@/lib/site-data'
@@ -180,7 +181,7 @@ export function PayFlow() {
                 <dd className="font-bold">{date ? dateLongL(lang, date) : t('No date picked')}</dd>
               </div>
               <div className="flex flex-wrap justify-between gap-2">
-                <dt className="text-muted">{t(priced.ticket.name)}</dt>
+                <dt className="text-muted">{ticketLabel(priced, t)}</dt>
                 <dd className="font-bold">× {cart.guests}</dd>
               </div>
               <div className="flex flex-wrap justify-between gap-2 border-t border-line pt-2">
@@ -225,7 +226,7 @@ export function PayFlow() {
               </h2>
               <div className="flex justify-between gap-2">
                 <span>
-                  {t(priced.ticket.name)} × {cart.guests}
+                  {ticketLabel(priced, t)} × {cart.guests}
                 </span>
                 <strong>{inr(priced.ticketsTotal)}</strong>
               </div>

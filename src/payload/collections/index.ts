@@ -231,7 +231,7 @@ export const Offers: CollectionConfig = {
                 },
               ],
             },
-            { name: 'deal', type: 'text', localized: true, required: true, admin: { description: 'The headline deal, e.g. "20% off · ₹400 / ₹1,040".' } },
+            { name: 'deal', type: 'text', localized: true, required: true, admin: { description: 'The headline deal, e.g. "20% off · from ₹480".' } },
             { name: 'terms', type: 'textarea', localized: true },
             {
               type: 'row',
@@ -335,7 +335,7 @@ export const Tickets: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'code', type: 'text', required: true, unique: true, admin: { width: '33%', description: 'Short id used in links: dry, meal, pkg.' } },
+        { name: 'code', type: 'text', required: true, unique: true, admin: { width: '33%', description: 'Short id used in links: dry, water, snow, two, three.' } },
         { name: 'semnoxProductId', type: 'text', admin: { width: '33%', description: 'Product id in Semnox.' } },
         { name: 'popular', type: 'checkbox', admin: { width: '33%' } },
       ],
@@ -360,6 +360,7 @@ export const Tickets: CollectionConfig = {
     { name: 'includes', type: 'array', fields: [{ name: 'text', type: 'text', localized: true, required: true }] },
     { name: 'excludes', type: 'array', fields: [{ name: 'text', type: 'text', localized: true, required: true }] },
     { name: 'fastTrack', type: 'text', localized: true },
+    { name: 'choose', type: 'number', min: 0, max: 3, admin: { description: 'For "any N parks" combos: how many parks the guest picks when booking (Dry Park, Water Park, Snow Park). Leave empty for normal tickets.' } },
     orderField,
   ],
 }
@@ -482,8 +483,8 @@ export const Rides: CollectionConfig = {
           required: true,
           admin: { width: '25%' },
           options: [
-            { label: 'In Dry Park Day', value: 'day' },
-            { label: 'Parks Package', value: 'package' },
+            { label: 'In the Dry Park ticket', value: 'day' },
+            { label: 'In the Water Park ticket', value: 'package' },
             { label: 'Paid at the ride', value: 'pay' },
           ],
         },
@@ -595,7 +596,7 @@ export const Crews: CollectionConfig = {
     { name: 'label', type: 'text', localized: true, required: true },
     { name: 'title', type: 'text', localized: true },
     { name: 'image', type: 'upload', relationTo: 'media' },
-    { name: 'ticket', type: 'text', localized: true, admin: { description: 'Best ticket line, e.g. "Parks Package · ₹1,300".' } },
+    { name: 'ticket', type: 'text', localized: true, admin: { description: 'Best ticket line, e.g. "Any Two Parks Combo · ₹1,200".' } },
     linkField('cta', 'Button', true),
     { name: 'steps', type: 'array', fields: [{ name: 'time', type: 'text', localized: true }, { name: 'what', type: 'text', localized: true }] },
     orderField,

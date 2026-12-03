@@ -92,7 +92,7 @@ export default async function WorldPage({ params }: { params: Params }) {
         ) : (
           <div aria-hidden="true" className="relative flex min-h-[240px] items-center justify-center overflow-hidden rounded-[24px] bg-snow-soft text-snow md:min-h-[440px] md:rounded-[32px]">
             <Snowflake strokeWidth={0.9} className="size-40 md:size-64" />
-            <span className="display absolute bottom-6 left-7 text-[36px] md:text-[44px]">{t("Coming soon")}</span>
+            <span className="display absolute bottom-6 left-7 text-[36px] md:text-[44px]">{t(world.comingSoon ? "Coming soon" : "Now open")}</span>
           </div>
         )}
       </section>
@@ -142,7 +142,7 @@ export default async function WorldPage({ params }: { params: Params }) {
         </section>
       )}
 
-      {world.key === 'snow' && (
+      {world.key === 'snow' && world.comingSoon && (
         <section aria-labelledby="sn-h" className="wrap grid gap-4 pt-12 md:grid-cols-[1.4fr_1fr] md:pt-16">
           <div className="rounded-[24px] bg-snow-soft p-5 text-snow-ink md:rounded-[28px] md:p-8">
             <h2 id="sn-h" className="display mb-4 text-[32px] md:text-[44px]">

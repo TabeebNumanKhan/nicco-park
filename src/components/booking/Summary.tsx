@@ -4,6 +4,7 @@ import { Check } from 'lucide-react'
 import { useLang } from '@/i18n/LangProvider'
 import { dateLongL } from '@/i18n/translate'
 import { useCart } from '@/lib/booking/cart-context'
+import { ticketLabel } from '@/lib/booking/pricing'
 import { fromISODate, inr } from '@/lib/format'
 import { SiteLink } from '../ui/SiteLink'
 
@@ -23,7 +24,7 @@ export function Summary({ cta = true }: { cta?: boolean }) {
       <div className="flex flex-col gap-3 px-6 py-5">
         <div className="flex justify-between gap-2.5">
           <span>
-            {t(priced.ticket.name)} × {cart.guests}
+            {ticketLabel(priced, t)} × {cart.guests}
           </span>
           <strong>{inr(priced.fullTicketsTotal)}</strong>
         </div>

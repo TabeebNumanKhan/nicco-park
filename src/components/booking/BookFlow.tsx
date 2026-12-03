@@ -7,6 +7,8 @@ import { useLang } from '@/i18n/LangProvider'
 import { useSiteData } from '@/lib/site-data'
 import { dateLongL, dateShortL } from '@/i18n/translate'
 import { provider, useCart } from '@/lib/booking/cart-context'
+import { PARKS, togglePark } from '@/lib/booking/parks'
+import { ticketLabel } from '@/lib/booking/pricing'
 import type { Crowd, DayAvailability, LaneSlot } from '@/lib/booking/types'
 import { fromISODate, inr, startOfToday, toISODate } from '@/lib/format'
 import { Img } from '../ui/Img'
@@ -57,6 +59,7 @@ export function BookFlow() {
   }, [ready, days, params, cart.date, setCart, tickets])
 
   const idx = ORDER.indexOf(step)
+  const choose = Math.min(priced.ticket?.choose ?? 0, PARKS.length)
   const sel = cart.date ? fromISODate(cart.date) : null
   const selCrowd = useMemo(() => days.find((d) => d.date === cart.date)?.crowd ?? 'plenty', [days, cart.date])
   const go = (s: Step) => {
@@ -146,7 +149,7 @@ export function BookFlow() {
               </div>
               {idx > 1 && (
                 <p className="mt-2.5 text-lg font-semibold">
-                  {t(priced.ticket.name)} × {cart.guests}
+                  {ticketLabel(priced, t)} × {cart.guests}
                   {cart.littleOnes > 0 && ` + ${t('{n} under 80 cm (free)', { n: cart.littleOnes })}`}
                 </p>
               )}
@@ -201,6 +204,32 @@ export function BookFlow() {
                       )
                     })}
                   </div>
+                  {choose > 0 && (
+                    <fieldset className="mt-4 rounded-[18px] border-2 border-ink bg-yellow-soft px-4 py-3.5">
+                      <legend className="px-1.5 font-bold">{t('Which {n} parks?', { n: choose })}</legend>
+                      <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
+                        {PARKS.map((p) => {
+                          const on = priced.parks.includes(p.id)
+                          return (
+                            <button
+                              key={p.id}
+                              type="button"
+                              aria-pressed={on}
+                              onClick={() => setCart({ parks: togglePark(priced.parks, p.id, choose) })}
+                              className={
+                                'flex min-h-12 items-center justify-center gap-2 rounded-2xl px-3 text-center font-bold ' +
+                                (on ? 'bg-ink text-white' : 'border border-line-2 bg-white hover:border-ink')
+                              }
+                            >
+                              {on && <Check size={16} strokeWidth={3} aria-hidden="true" className="flex-none" />}
+                              {t(p.name)}
+                            </button>
+                          )
+                        })}
+                      </div>
+                      <p className="mt-2 text-[13px] text-ink-2">{t('Tap a park to swap it in. Both parks are for the same day.')}</p>
+                    </fieldset>
+                  )}
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                     <div className="flex items-center justify-between gap-3 rounded-[18px] border border-line px-4 py-3">
                       <span>

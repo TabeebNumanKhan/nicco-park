@@ -253,6 +253,7 @@ const mapTicket = (d: Doc): Ticket => ({
   includes: texts(d.includes),
   excludes: texts(d.excludes),
   popular: !!d.popular,
+  choose: d.choose || undefined,
   fastTrack: d.fastTrack ?? undefined,
 })
 

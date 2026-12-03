@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { media } from '@/content/media'
 import { useCart } from '@/lib/booking/cart-context'
+import { priceCart, ticketLabel } from '@/lib/booking/pricing'
 import { useLang } from '@/i18n/LangProvider'
 import { dateLongL, dateShortL, weekdayShort } from '@/i18n/translate'
 import { addDays, fromISODate, inr, startOfToday } from '@/lib/format'
@@ -18,7 +19,7 @@ const avail = (d: Date) =>
  * browser session if they just booked, otherwise a sample account.
  */
 export function Account() {
-  const { order } = useCart()
+  const { order, catalog } = useCart()
   const { lang, t } = useLang()
   const [today, setToday] = useState<Date | null>(null)
   const [offset, setOffset] = useState(4)
@@ -39,7 +40,7 @@ export function Account() {
   const visit = today ? addDays(today, offset) : null
   const name = order?.contact.name.split(' ')[0] || 'Ananya'
   const bookingId = order?.bookingId || 'NP-4K7Q2X'
-  const ticketLine = order ? `${t(order.cart.ticket === 'pkg' ? 'Parks Package' : order.cart.ticket === 'meal' ? 'Dry Park + Meal' : 'Dry Park Day')} × ${order.cart.guests}` : `${t('Parks Package')} × 2`
+  const ticketLine = order ? `${ticketLabel(priceCart(order.cart, catalog), t)} × ${order.cart.guests}` : `${t('Any Two Parks Combo')} × 2`
   const little = order ? order.cart.littleOnes : 1
 
   return (
@@ -151,7 +152,7 @@ export function Account() {
           </div>
         </section>
 
-        <section aria-label={t("Game card, pass and waitlist")} className="mt-4 grid gap-4 md:grid-cols-3">
+        <section aria-label={t("Game card, pass and Snow Park")} className="mt-4 grid gap-4 md:grid-cols-3">
           <div className="rounded-[24px] bg-bowl p-5 text-white md:p-7">
             <h2 className="display text-[32px]">{t("Game card")}</h2>
             <p className="mt-2 text-[#E2D3FF]">{t("Your phone is your game card at Super Bowl. Tap to play coin games and air hockey.")}</p>
@@ -182,8 +183,10 @@ export function Account() {
           </div>
           <div className="rounded-[24px] bg-snow-soft p-5 text-snow-ink md:p-7">
             <h2 className="display text-[32px]">{t("Snow Park")}</h2>
-            <p className="mt-2">{t("You're on the waitlist. Members hear about the opening date and early-bird slots first.")}</p>
-            <span className="mt-4 inline-block rounded-full bg-snow px-3 py-1.5 text-sm font-bold text-white">{t("On the list")}</span>
+            <p className="mt-2">{t("Snow Park is open. Book it alone, or add it to your next visit with a combo.")}</p>
+            <SiteLink href="/book?ticket=snow" className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-snow px-4 font-bold text-white">
+              {t("Book Snow Park")}
+            </SiteLink>
           </div>
         </section>
 
@@ -193,9 +196,9 @@ export function Account() {
           </h2>
           <ul className="mt-3">
             {[
-              { img: media('crazyriver', ''), h: 'Durga Puja Fun Express', s: 'Parks Package × 4 · October' },
+              { img: media('crazyriver', ''), h: 'Durga Puja Fun Express', s: 'Any Two Parks Combo × 4 · October' },
               { img: media('bowl15', ''), h: 'Super Bowl birthday', s: '2 lanes · August' },
-              { img: media('wavepool', ''), h: 'Summer at Wet-O-Wild', s: 'Parks Package × 3 · May' },
+              { img: media('wavepool', ''), h: 'Summer at Wet-O-Wild', s: 'Water Park × 3 · May' },
             ].map((v) => (
               <li key={v.h} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line py-3.5">
                 <div className="relative size-16 flex-none overflow-hidden rounded-xl">

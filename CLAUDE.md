@@ -91,7 +91,7 @@ docs/CMS.md                 user guide + data model
    `bn.json` and `hi.json` in the same change.** Run `pnpm i18n:check`; it
    must report 0 missing. Missing keys silently show English.
 3. Keep brand and ride names in Latin script in translations (Nicco Park,
-   Wet-O-Wild, Parks Package, Cyclone…). Keep ₹ amounts, times and `{…}`
+   Wet-O-Wild, Dry Park, Water Park, Snow Park, Any Two Parks Combo, Three Parks Combo, Cyclone…). Keep ₹ amounts, times and `{…}`
    placeholders exactly. Digits stay 0–9 (dates use `-u-nu-latn`).
 4. **Internal links use `SiteLink`** (adds `/bn` etc. and handles static
    export). In code that navigates, use `withLang(href, lang)`. Never write a

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates('/offers', isLang(lang) ? lang : 'en'),
   title: t("Tickets, offers & what's on"),
-  description: t('Three simple tickets from ₹400, live offers for students, families and government staff, and a year of events at Nicco Park.'),
+  description: t('Five simple tickets from ₹480, live offers for students, families and government staff, and a year of events at Nicco Park.'),
 }
 }
 

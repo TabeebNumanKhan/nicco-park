@@ -1,6 +1,6 @@
 'use client'
 
-import { CalendarDays, Disc3, Snowflake, Ticket as TicketIcon, Users } from 'lucide-react'
+import { CalendarDays, Disc3, Ticket as TicketIcon, Users } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import type { Ticket } from '@/content/types'
@@ -18,7 +18,6 @@ const TABS = [
   { id: 'day', label: 'Day tickets', I: TicketIcon },
   { id: 'bowl', label: 'Super Bowl', I: Disc3 },
   { id: 'group', label: 'Groups', I: Users },
-  { id: 'snow', label: 'Snow Park', I: Snowflake, soon: true },
 ] as const
 
 /**
@@ -35,9 +34,8 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
   const [quick, setQuick] = useState<string[]>([])
   const [date, setDate] = useState<string | null>(null)
   const [pickerOpen, setPickerOpen] = useState(false)
-  const [prod, setProd] = useState<Ticket['id']>('pkg')
+  const [prod, setProd] = useState<Ticket['id']>('two')
   const [guests, setGuests] = useState(4)
-  const [joined, setJoined] = useState(false)
 
   // Dates are computed in the browser so the static build never shows stale days.
   useEffect(() => {
@@ -51,8 +49,10 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
   const custom = date && quick.length && !quick.includes(date) ? date : null
 
   const go = () => {
+    // Combos where the guest picks parks stop at the ticket step so they can choose.
+    const picks = !!tickets.find((x) => x.id === prod)?.choose
     setCart({ date, ticket: prod, guests })
-    const href = withLang('/book?step=extras', lang)
+    const href = withLang(picks ? '/book?step=tickets' : '/book?step=extras', lang)
     if (process.env.NEXT_PUBLIC_STATIC === '1') window.location.href = staticHref(href)
     else router.push(href)
   }
@@ -62,7 +62,7 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
   return (
     <section aria-label={t('Book your visit')} className={'relative px-4 md:px-6 ' + (overlap ? '-mt-14 md:-mt-24' : 'bg-yellow pb-2')}>
       <div className="mx-auto max-w-[1320px] overflow-hidden rounded-[24px] border-2 border-ink bg-white shadow-[0_30px_60px_-30px_rgba(16,20,24,0.55)] md:rounded-[28px]">
-        <div role="tablist" aria-label={t('What would you like to book?')} className="grid grid-cols-4 border-b border-line bg-cream md:flex md:px-3">
+        <div role="tablist" aria-label={t('What would you like to book?')} className="grid grid-cols-3 border-b border-line bg-cream md:flex md:px-3">
           {TABS.map((x) => (
             <button
               key={x.id}
@@ -77,7 +77,6 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
             >
               <x.I size={18} aria-hidden="true" className={tab === x.id ? 'text-ink' : ''} />
               <span className="max-w-full">{t(x.label)}</span>
-              {'soon' in x && <span className="rounded-full bg-snow-soft px-1.5 py-0.5 text-xs leading-none text-snow-ink md:px-2">{t('Soon')}</span>}
             </button>
           ))}
         </div>
@@ -128,7 +127,7 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
 
               <fieldset className="min-w-0">
                 <legend className="mb-2 text-sm font-bold text-muted">{t('Ticket')}</legend>
-                <div className="grid gap-1.5 sm:grid-cols-3">
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 xl:grid-cols-5">
                   {tickets.map((x) => {
                     const on = x.id === prod
                     return (
@@ -216,34 +215,6 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
             <SiteLink href="/groups" className="inline-flex min-h-14 w-full items-center justify-center rounded-2xl bg-ink px-7 font-bold text-white sm:w-auto">
               {t('Plan a group day')}
             </SiteLink>
-          </div>
-        )}
-
-        {tab === 'snow' && (
-          <div role="tabpanel" className="flex flex-wrap items-center justify-between gap-5 bg-[#F2F8FF] p-4 md:p-6">
-            <p className="max-w-[620px] text-lg">
-              <strong>{t('Snow in Kolkata, all year round.')}</strong> {t('Join the waitlist and get first access to early-bird tickets when Snow Park opens.')}
-            </p>
-            {joined ? (
-              <p role="status" className="font-bold text-snow">
-                {t("You're on the list. We'll WhatsApp you first.")}
-              </p>
-            ) : (
-              <form
-                aria-label={t('Snow Park waitlist')}
-                className="flex w-full flex-wrap gap-2 sm:w-auto"
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  setJoined(true)
-                }}
-              >
-                <label htmlFor="snow-m" className="sr-only">
-                  {t('Mobile number')}
-                </label>
-                <input id="snow-m" type="tel" inputMode="numeric" placeholder={t('Mobile number')} className="h-14 min-w-0 flex-1 rounded-2xl border border-[#B9CCE6] bg-white px-4 sm:w-60 sm:flex-none" />
-                <button className="min-h-14 flex-1 rounded-2xl bg-snow px-6 font-bold text-white sm:flex-none">{t('Notify me')}</button>
-              </form>
-            )}
           </div>
         )}
       </div>

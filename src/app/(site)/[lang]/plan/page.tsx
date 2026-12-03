@@ -104,9 +104,9 @@ export default async function PlanPage({ params }: Props) {
             <strong className="display block text-[24px]">{t("Super Bowl")}</strong>
             <span className="text-sm">{t("Lanes · Pool · Bowlers' Den")}</span>
           </div>
-          <div className="rounded-2xl border-2 border-dashed border-snow bg-snow-soft p-4 text-snow-ink md:col-span-2">
+          <div className="rounded-2xl bg-snow-soft p-4 text-snow-ink md:col-span-2">
             <strong className="display block text-[24px]">{t("Snow Park")}</strong>
-            <span className="text-sm">{t("Coming soon")}</span>
+            <span className="text-sm">{t("Real snow, all year round")}</span>
           </div>
           <div className="grid min-h-14 place-items-center rounded-2xl bg-yellow p-2 text-center font-bold md:col-span-3">{t("Food court · Burger Corner")}</div>
           <div className="flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-ink font-bold text-white md:col-span-3">

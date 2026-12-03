@@ -123,8 +123,8 @@ export async function createOrder(input: CreateOrderInput, catalog: Catalog) {
       a.utmFirst ? JSON.stringify(a.utmFirst) : null, a.utmLast ? JSON.stringify(a.utmLast) : null, input.lang ?? null, at, at,
     ],
   )
-  await run(`INSERT INTO order_lines (order_id, kind, product_code, unit_type, qty, unit_price, discount) VALUES (?,?,?,?,?,?,?)`, [
-    id, 'ticket', priced.ticket.id, cart.student ? 'student' : 'standard', cart.guests, paise(priced.unit), paise(priced.saving),
+  await run(`INSERT INTO order_lines (order_id, kind, product_code, unit_type, qty, unit_price, discount, slot) VALUES (?,?,?,?,?,?,?,?)`, [
+    id, 'ticket', priced.ticket.id, cart.student ? 'student' : 'standard', cart.guests, paise(priced.unit), paise(priced.saving), priced.parks.join('+') || null,
   ])
   if (cart.littleOnes > 0) {
     await run(`INSERT INTO order_lines (order_id, kind, product_code, unit_type, qty, unit_price) VALUES (?,?,?,?,?,0)`, [id, 'ticket', priced.ticket.id, 'child_free', cart.littleOnes])

@@ -37,7 +37,7 @@ export type SiteSettings = {
 
 /** Payload collection `tickets`. */
 export type Ticket = {
-  id: 'dry' | 'meal' | 'pkg'
+  id: 'dry' | 'water' | 'snow' | 'two' | 'three' | (string & {})
   name: string
   shortName: string
   price: number
@@ -48,6 +48,8 @@ export type Ticket = {
   includes: string[]
   excludes: string[]
   popular?: boolean
+  /** Combo tickets where the guest picks parks: how many they choose. */
+  choose?: number
   fastTrack?: string
 }
 

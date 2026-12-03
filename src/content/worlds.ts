@@ -13,13 +13,13 @@ export const worlds: World[] = [
     card: {
       image: media('skydiver', 'The Sky Diver tower'),
       blurb: 'The Cyclone, an 80-foot Sky Diver, a pirate ship and gentle rides for little ones.',
-      priceLine: 'From ₹500',
+      priceLine: 'From ₹700',
     },
-    cta: { label: 'Book from ₹500', href: '/book' },
-    tabCta: { label: 'Buy tickets', sub: 'from ₹500', href: '/book' },
+    cta: { label: 'Book Dry Park · ₹700', href: '/book?ticket=dry' },
+    tabCta: { label: 'Buy tickets', sub: 'Dry Park ₹700', href: '/book?ticket=dry' },
     facts: [
       { k: 'Rides open', v: '10:45 AM – 7:30 PM' },
-      { k: 'Included with entry', v: '16 rides' },
+      { k: 'Included with entry', v: 'Every ride' },
       { k: 'Biggest thrill', v: '750 m Cyclone' },
       { k: 'Food court', v: 'Till 8:00 PM' },
     ],
@@ -36,10 +36,10 @@ export const worlds: World[] = [
     card: {
       image: media('funnel', 'The Tornado Funnel water ride'),
       blurb: 'Tornado Funnel, Thunder Bowl, a wave pool and the new Aqua Drop on six acres.',
-      priceLine: 'In the Parks Package',
+      priceLine: 'From ₹700',
     },
-    cta: { label: 'Book the Parks Package · ₹1,300', href: '/book?ticket=pkg' },
-    tabCta: { label: 'Buy tickets', sub: 'Package ₹1,300', href: '/book?ticket=pkg' },
+    cta: { label: 'Book Water Park · ₹700', href: '/book?ticket=water' },
+    tabCta: { label: 'Buy tickets', sub: 'Water Park ₹700', href: '/book?ticket=water' },
     facts: [
       { k: 'Last entry', v: '5:00 PM' },
       { k: 'Facilities open', v: '11:00 AM – 6:00 PM' },
@@ -74,22 +74,21 @@ export const worlds: World[] = [
     key: 'snow',
     slug: 'snow-park',
     name: 'Snow Park',
-    kicker: 'Freeze · Coming soon',
-    pitch: 'Coming soon: join the waitlist',
-    lede: 'Real snow, all year round, right next to the rides. The fourth world at Nicco Park is on its way.',
+    kicker: 'Freeze · Snow park',
+    pitch: 'Real snow, all year round',
+    lede: 'Real snow, all year round, right next to the rides. The fourth world at Nicco Park is now open.',
     card: {
-      blurb: 'Real snow in Kolkata, all year round. Gear included in every slot.',
-      priceLine: 'Join the waitlist',
+      blurb: 'Real snow in Kolkata, all year round. Book it alone or in a combo.',
+      priceLine: 'From ₹600',
     },
-    cta: { label: 'Join the waitlist', href: '#waitlist' },
-    tabCta: { label: 'Join waitlist', sub: 'Snow Park', href: '/worlds/snow-park#waitlist' },
+    cta: { label: 'Book Snow Park · ₹600', href: '/book?ticket=snow' },
+    tabCta: { label: 'Buy tickets', sub: 'Snow Park ₹600', href: '/book?ticket=snow' },
     facts: [
-      { k: 'Opening', v: 'Date to be announced' },
-      { k: 'Gear', v: 'Included in every slot' },
-      { k: 'Booking', v: 'Timed slots online' },
-      { k: 'Combos', v: 'With any Nicco ticket' },
+      { k: 'Ticket', v: '₹600 per person' },
+      { k: 'Two parks', v: '₹1,200 combo' },
+      { k: 'All three parks', v: '₹1,600 combo' },
+      { k: 'Timings', v: '[To confirm]' },
     ],
-    comingSoon: true,
   },
 ]
 
@@ -113,14 +112,14 @@ const r = (
 })
 
 export const rides: Ride[] = [
-  r('dry', 'Cyclone', 'thrill', 'cyclone', 'India’s biggest wooden roller coaster: 750 m of loops, turns and drops.', 'package'),
-  r('dry', 'Sky Diver', 'thrill', 'skydiver', 'Up 80 feet on a colourful tower, then the drop.', 'package'),
+  r('dry', 'Cyclone', 'thrill', 'cyclone', 'India’s biggest wooden roller coaster: 750 m of loops, turns and drops.', 'day'),
+  r('dry', 'Sky Diver', 'thrill', 'skydiver', 'Up 80 feet on a colourful tower, then the drop.', 'day'),
   r('dry', 'Moon Racker', 'thrill', 'moon', 'A rollicking coaster with thrills round every bend.', 'day'),
   r('dry', 'Pirate Ship', 'thrill', 'pirate', 'A pendulum that swings higher with every pass.', 'day'),
   r('dry', 'Bull Ride', 'thrill', 'bull', 'Take the bull by the horns. How long can you last?', 'pay'),
-  r('dry', 'Water Coaster', 'thrill', 'watercoaster', 'Climb, plunge and splash: a coaster that finishes in the water.', 'package'),
-  r('dry', 'Water Chute', 'family', 'waterchute', 'A boat ride that ends in one giant splash.', 'package'),
-  r('dry', 'Twist & Turn', 'family', 'twist', 'Spinning pods for a dizzy family giggle.', 'package'),
+  r('dry', 'Water Coaster', 'thrill', 'watercoaster', 'Climb, plunge and splash: a coaster that finishes in the water.', 'day'),
+  r('dry', 'Water Chute', 'family', 'waterchute', 'A boat ride that ends in one giant splash.', 'day'),
+  r('dry', 'Twist & Turn', 'family', 'twist', 'Spinning pods for a dizzy family giggle.', 'day'),
   r('dry', 'Spider Wheel', 'family', 'spider', 'New: eight gondolas on a 36-foot wheel.', 'day'),
   r('dry', 'Octopus', 'family', 'octopus', 'Tentacle arms that lift, spin and twirl.', 'day'),
   r('dry', 'Crazy Tea Party', 'little', 'teaparty', 'Spinning teacups for the whole family.', 'day'),
@@ -153,8 +152,8 @@ export const rideKindLabel: Record<Ride['kind'], string> = {
 }
 
 export const rideAccessLabel: Record<Ride['access'], string> = {
-  day: 'In Dry Park Day',
-  package: 'Parks Package',
+  day: 'In the Dry Park ticket',
+  package: 'In the Water Park ticket',
   pay: 'Pay at the ride',
 }
 

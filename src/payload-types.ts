@@ -238,7 +238,7 @@ export interface Page {
                    */
                   image?: (number | null) | Media;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹400".
+                   * Shown on the round sticker, e.g. "Tickets from ₹480".
                    */
                   price?: string | null;
                   cta: {
@@ -2130,7 +2130,7 @@ export interface Offer {
   category?: ('families' | 'students' | 'id' | 'season') | null;
   status?: ('Live' | 'Always' | 'Coming' | 'Ended') | null;
   /**
-   * The headline deal, e.g. "20% off · ₹400 / ₹1,040".
+   * The headline deal, e.g. "20% off · from ₹480".
    */
   deal: string;
   terms?: string | null;
@@ -2229,7 +2229,7 @@ export interface Offer {
                      */
                     image?: (number | null) | Media;
                     /**
-                     * Shown on the round sticker, e.g. "Tickets from ₹400".
+                     * Shown on the round sticker, e.g. "Tickets from ₹480".
                      */
                     price?: string | null;
                     cta: {
@@ -4066,7 +4066,7 @@ export interface Offer {
 export interface Ticket {
   id: number;
   /**
-   * Short id used in links: dry, meal, pkg.
+   * Short id used in links: dry, water, snow, two, three.
    */
   code: string;
   /**
@@ -4097,6 +4097,10 @@ export interface Ticket {
       }[]
     | null;
   fastTrack?: string | null;
+  /**
+   * For "any N parks" combos: how many parks the guest picks when booking (Dry Park, Water Park, Snow Park). Leave empty for normal tickets.
+   */
+  choose?: number | null;
   /**
    * Lower numbers show first.
    */
@@ -4213,7 +4217,7 @@ export interface Event {
                      */
                     image?: (number | null) | Media;
                     /**
-                     * Shown on the round sticker, e.g. "Tickets from ₹400".
+                     * Shown on the round sticker, e.g. "Tickets from ₹480".
                      */
                     price?: string | null;
                     cta: {
@@ -6055,7 +6059,7 @@ export interface Crew {
    */
   image?: (number | null) | Media;
   /**
-   * Best ticket line, e.g. "Parks Package · ₹1,300".
+   * Best ticket line, e.g. "Any Two Parks Combo · ₹1,200".
    */
   ticket?: string | null;
   cta: {
@@ -6137,7 +6141,7 @@ export interface Section {
                    */
                   image?: (number | null) | Media;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹400".
+                   * Shown on the round sticker, e.g. "Tickets from ₹480".
                    */
                   price?: string | null;
                   cta: {
@@ -8168,7 +8172,7 @@ export interface World {
                    */
                   image?: (number | null) | Media;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹400".
+                   * Shown on the round sticker, e.g. "Tickets from ₹480".
                    */
                   price?: string | null;
                   cta: {
@@ -14501,6 +14505,7 @@ export interface TicketsSelect<T extends boolean = true> {
         id?: T;
       };
   fastTrack?: T;
+  choose?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;

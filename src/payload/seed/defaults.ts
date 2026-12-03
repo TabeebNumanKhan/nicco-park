@@ -42,7 +42,7 @@ export const defaultHeader = {
     { href: '/moments', label: '#NiccoMoments' },
     { href: '/groups', label: 'Groups & events' },
     { href: '/journal', label: 'Joyride Journal', badge: 'Guides' },
-    { href: '/worlds/snow-park', label: 'Snow Park waitlist', badge: 'Soon' },
+    { href: '/worlds/snow-park', label: 'Snow Park' },
     { href: '/my-nicco', label: 'My Nicco · manage booking' },
   ],
   buy: { label: 'Buy tickets', href: '/book' },
