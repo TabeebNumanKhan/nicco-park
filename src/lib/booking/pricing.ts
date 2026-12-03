@@ -8,9 +8,9 @@ export type Catalog = { tickets: Ticket[]; extras: Extra[]; laneTimes: string[] 
 
 export const defaultCart: Cart = {
   date: null,
-  ticket: 'two',
+  ticket: 'dry',
   parks: ['dry', 'water'],
-  guests: 2,
+  guests: 1,
   littleOnes: 0,
   student: false,
   extras: { bowl: 0, pool: 0, meal: 0 },

@@ -50,7 +50,7 @@ export function BookFlow() {
     if (params.get('student') === '1') patch.student = true
     const valid = cart.date && days.some((d) => d.date === cart.date && d.bookable && d.date !== days[0].date)
     if (!valid) {
-      const pick = days.slice(4).find((d) => d.bookable) ?? days.slice(1).find((d) => d.bookable)
+      const pick = days.slice(1).find((d) => d.bookable)
       if (pick) patch.date = pick.date
     }
     setCart(patch)

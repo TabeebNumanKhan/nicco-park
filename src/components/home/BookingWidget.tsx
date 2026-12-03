@@ -34,15 +34,15 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
   const [quick, setQuick] = useState<string[]>([])
   const [date, setDate] = useState<string | null>(null)
   const [pickerOpen, setPickerOpen] = useState(false)
-  const [prod, setProd] = useState<Ticket['id']>('two')
-  const [guests, setGuests] = useState(4)
+  const [prod, setProd] = useState<Ticket['id']>('dry')
+  const [guests, setGuests] = useState(1)
 
   // Dates are computed in the browser so the static build never shows stale days.
   useEffect(() => {
     const today = startOfToday()
     const q = [1, 2, 3, 4].map((o) => toISODate(addDays(today, o)))
     setQuick(q)
-    setDate((d) => d ?? q[2])
+    setDate((d) => d ?? q[0])
   }, [])
 
   const price = useMemo(() => (tickets.find((x) => x.id === prod) ?? tickets[0])?.price ?? 0, [prod, tickets])
