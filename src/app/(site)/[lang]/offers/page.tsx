@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates('/offers', isLang(lang) ? lang : 'en'),
   title: t("Tickets, offers & what's on"),
-  description: t('Five simple tickets from ₹480, live offers for students, families and government staff, and a year of events at Nicco Park.'),
+  description: t('Five simple tickets from ₹600, offers for school groups, senior citizens and families, and a year of events at Nicco Park.'),
 }
 }
 
@@ -24,6 +24,7 @@ export default async function OffersPage({ params }: Props) {
   const lang = (await params).lang as Lang
   const t = await getT(lang)
   const [tickets, offers] = await Promise.all([getTickets(lang), getOffers(lang)])
+  const hasStudent = tickets.some((tk) => tk.studentPrice)
   return (
     <>
       <section aria-labelledby="o-h" className="bg-yellow">
@@ -54,9 +55,11 @@ export default async function OffersPage({ params }: Props) {
               <tr className="bg-ink text-left text-white">
                 <th scope="col" className="px-5 py-4">{t("Per person")}</th>
                 <th scope="col" className="px-5 py-4">{t("Standard")}</th>
-                <th scope="col" className="px-5 py-4">
-                  {t("Student")} <span className="font-normal text-subtle">{t("· college ID")}</span>
-                </th>
+                {hasStudent && (
+                  <th scope="col" className="px-5 py-4">
+                    {t("Student")} <span className="font-normal text-subtle">{t("· college ID")}</span>
+                  </th>
+                )}
                 <th scope="col" className="px-5 py-4">
                   {t("Fun Fest")} <span className="font-normal text-subtle">{t("· limited dates")}</span>
                 </th>
@@ -70,7 +73,7 @@ export default async function OffersPage({ params }: Props) {
                     <span className="text-sm font-normal text-muted">{t(tk.summary)}</span>
                   </th>
                   <td className="px-5 py-4.5 font-bold">{inr(tk.price)}</td>
-                  <td className={'px-5 py-4.5 ' + (tk.studentPrice ? 'font-bold text-dry' : 'text-muted')}>{tk.studentPrice ? inr(tk.studentPrice) : '—'}</td>
+                  {hasStudent && <td className={'px-5 py-4.5 ' + (tk.studentPrice ? 'font-bold text-dry' : 'text-muted')}>{tk.studentPrice ? inr(tk.studentPrice) : '—'}</td>}
                   <td className={'px-5 py-4.5 ' + (tk.funFestPrice ? 'font-bold text-dry' : 'text-muted')}>{tk.funFestPrice ? inr(tk.funFestPrice) : '—'}</td>
                 </tr>
               ))}
@@ -79,7 +82,7 @@ export default async function OffersPage({ params }: Props) {
                   <strong className="block">{t("Little ones")}</strong>
                   <span className="text-sm font-normal text-muted">{t("Under 80 cm tall")}</span>
                 </th>
-                <td colSpan={3} className="px-5 py-4.5 font-bold text-dry">
+                <td colSpan={hasStudent ? 3 : 2} className="px-5 py-4.5 font-bold text-dry">
                   {t("Free on every ticket")}
                 </td>
               </tr>
@@ -91,10 +94,10 @@ export default async function OffersPage({ params }: Props) {
             <div key={tk.id} className={'rounded-[18px] border p-4 ' + (tk.popular ? 'border-2 border-ink bg-yellow-soft' : 'border-line')}>
               <strong className="block text-lg">{t(tk.name)}</strong>
               <span className="text-sm text-muted">{t(tk.summary)}</span>
-              <dl className="mt-3 grid grid-cols-3 gap-2">
+              <dl className={'mt-3 grid gap-2 ' + (hasStudent ? 'grid-cols-3' : 'grid-cols-2')}>
                 {[
                   ['Standard', tk.price],
-                  ['Student', tk.studentPrice],
+                  ...(hasStudent ? [['Student', tk.studentPrice]] : []),
                   ['Fun Fest', tk.funFestPrice],
                 ].map(([k, v]) => (
                   <div key={k as string}>

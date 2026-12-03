@@ -2,13 +2,15 @@ import { media } from './media'
 import type { Crew, Faq, FoodOutlet, Moment, Occasion, Offer, ParkEvent, Route, Tip, Venue } from './types'
 
 export const offers: Offer[] = [
-  { tag: 'Students', category: 'students', name: 'Student offer', deal: '20% off · from ₹480', terms: 'On every park ticket and combo. Show a valid college ID at the gate.', status: 'Live', theme: 'dry', cta: { label: 'Book student tickets', href: '/book?student=1' } },
+  { tag: 'Schools', category: 'students', name: 'School groups', deal: '20% off for 25+ students', terms: 'For school groups of 25 or more students, with a letter from the school principal.', status: 'Live', theme: 'dry', cta: { label: 'Plan a school trip', href: '/groups' } },
+  { tag: 'Senior citizens', category: 'id', name: 'Senior citizens', deal: '₹100 off', terms: 'For senior citizens, on park tickets.', status: 'Live', theme: 'ink', cta: { label: 'Plan your visit', href: '/plan' } },
+  { tag: 'NGOs', category: 'id', name: 'NGOs', deal: '20% off with a letter', terms: 'For NGOs, on park tickets. An official NGO letter is required.', status: 'Live', theme: 'ink', cta: { label: 'Send an enquiry', href: '/groups' } },
   { tag: 'Everyone', category: 'season', name: 'Fun Fest', deal: '15% off · from ₹510', terms: 'On selected dates through the season. Watch WhatsApp for the next window.', status: 'Live', theme: 'yellow', cta: { label: 'See Fun Fest dates', href: '/book' } },
   { tag: 'Government staff', category: 'id', name: 'Government employees', deal: 'Special price with ID', terms: 'For government employees. Bring valid ID to the gate.', status: 'Live', theme: 'ink', cta: { label: 'Book with ID offer', href: '/book' } },
   { tag: 'Families', category: 'families', name: 'Little ones go free', deal: 'Under 80 cm: free', terms: 'On every ticket, every day. No ticket needed, we measure at the gate.', status: 'Always', theme: 'mint', cta: { label: 'Book a family day', href: '/book' } },
   { tag: 'Seasonal', category: 'season', name: 'Summer offer', deal: 'Returns in April', terms: 'Beat the heat at Wet-O-Wild. Join the WhatsApp list to hear first.', status: 'Coming', theme: 'wet', cta: { label: 'Get notified', href: '#offers-signup' } },
   { tag: 'Seasonal', category: 'season', name: 'Monsoon Masti', deal: 'Returns in July', terms: 'Rainy-season prices at Wet-O-Wild.', status: 'Coming', theme: 'wet', cta: { label: 'Get notified', href: '#offers-signup' } },
-  { tag: 'Regulars', category: 'families', name: 'Annual Fun Ticket', deal: 'Come back all year', terms: 'One pass for repeat visits to the Dry Park and Wet-O-Wild. [Price and visit rules to confirm]', status: 'Live', theme: 'bowl', cta: { label: 'See the pass', href: '/offers' } },
+  { tag: 'Regulars', category: 'families', name: 'Annual Fun Card', deal: '₹3,000 a year', terms: 'One card for repeat visits through the year. [Visit rules to confirm]', status: 'Live', theme: 'bowl', cta: { label: 'See the card', href: '/offers' } },
 ]
 
 export const events: ParkEvent[] = [
@@ -20,15 +22,15 @@ export const events: ParkEvent[] = [
   { months: [6, 7, 8], when: 'Jul – Sep', name: 'Monsoon Masti', blurb: 'Get wet either way. Rainy-season prices at Wet-O-Wild.', image: media('crazyriver', 'Friends on a tube at Crazy River'), tone: 'wet' },
   { months: [8, 9], when: 'Sep – Oct', name: 'Durga Puja: Fun Express', blurb: 'Fast-track entry so pandal-hoppers skip the queues, all rides included.', image: media('waterchute', 'The Water Chute splashing down'), tone: 'alert' },
   { months: [11], when: '25 Dec – 1 Jan', name: 'Christmas & New Year', blurb: 'Festive days at the park. Our busiest week, so book early.', image: media('event2', 'Evening event on the lawns'), tone: 'alert' },
-  { months: [10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9], when: 'Every weekend', name: 'Super Bowl nights', blurb: 'Lanes and DJ music till 10 PM on Saturdays and Sundays.', image: media('bowl15', 'Neon bowling lanes'), tone: 'bowl' },
+  { months: [10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9], when: 'Every weekend', name: 'Super Bowl nights', blurb: 'Lanes, music and DJ sessions on Saturdays and Sundays.', image: media('bowl15', 'Neon bowling lanes'), tone: 'bowl' },
 ]
 
 export const homeHighlights: ParkEvent[] = [events[1], events[7], events[4], events[8]]
 
 export const crews: Crew[] = [
-  { id: 'kids', label: 'Family with little ones', title: 'A splashy day with little ones', image: media('piratesbay', 'Children playing at Pirates Bay splash zone'), ticket: 'Any Two Parks Combo · ₹1,200 (under 80 cm free)', cta: { label: 'Book this day', href: '/book?ticket=two' },
-    steps: [{ time: '10:45 AM', what: 'Toy Train, Caterpillar and the Crazy Tea Party while queues are short' }, { time: '12:30 PM', what: 'Lunch at the food court, then sunscreen top-up' }, { time: '1:30 PM', what: 'Pirates Bay splash zone and the wave pool at Wet-O-Wild' }] },
-  { id: 'college', label: 'College gang', title: 'Scream, splash, strike', image: media('watercoaster', 'Rider on the Water Coaster'), ticket: 'Student Any Two Parks Combo · ₹960 with college ID', cta: { label: 'Book with student offer', href: '/book?ticket=two&student=1' },
+  { id: 'kids', label: 'Family with little ones', title: 'A splashy day with little ones', image: media('piratesbay', 'Children playing at Pirate Bay splash zone'), ticket: 'Any Two Parks Combo · ₹1,200 (under 80 cm free)', cta: { label: 'Book this day', href: '/book?ticket=two' },
+    steps: [{ time: '10:45 AM', what: 'Toy Train, Caterpillar and the Crazy Tea Party while queues are short' }, { time: '12:30 PM', what: 'Lunch at the food court, then sunscreen top-up' }, { time: '1:30 PM', what: 'Pirate Bay splash zone and the wave pool at Wet-O-Wild' }] },
+  { id: 'college', label: 'College gang', title: 'Scream, splash, strike', image: media('watercoaster', 'Rider on the Water Coaster'), ticket: 'Any Two Parks Combo · ₹1,200', cta: { label: 'Book this day', href: '/book?ticket=two' },
     steps: [{ time: '10:45 AM', what: 'Cyclone, Sky Diver and the Bull Ride, back to back' }, { time: '1:00 PM', what: 'Tornado Funnel, Thunder Bowl and Aqua Drop at Wet-O-Wild' }, { time: '5:30 PM', what: 'Bowling and air hockey at Super Bowl till close' }] },
   { id: 'couples', label: 'Couples', title: 'Slow afternoon, neon evening', image: media('paddle', 'A paddle boat on the lake'), ticket: 'Dry Park · ₹700 + bowling ₹250', cta: { label: 'Book this day', href: '/book?ticket=dry' },
     steps: [{ time: '2:00 PM', what: 'Paddle boat across the lake and the Eiffel Tower views' }, { time: '4:30 PM', what: 'Pirate Ship and Moon Racker for a little adrenaline' }, { time: '6:30 PM', what: 'A lane for two at Super Bowl, with DJ music' }] },
@@ -47,8 +49,8 @@ export const moments: Moment[] = [
   { world: 'wet', image: media('waterchute', 'Boat splashing down the Water Chute'), handle: '@the.dasguptas', caption: 'Everyone got soaked', ride: 'Water Chute' },
   { world: 'dry', image: media('eiffel', 'Eiffel Tower replica'), handle: '@kolkata.weekends', caption: 'Paris, Salt Lake edition', ride: 'Eiffel Tower' },
   { world: 'bowl', image: media('bowl15', 'Neon bowling lanes'), handle: '@neon.nights.kol', caption: 'Strike under the lights', ride: 'a lane', tall: true },
-  { world: 'wet', image: media('piratesbay', 'Kids at Pirates Bay'), handle: '@little.splashers', caption: 'Pirates Bay crew', ride: 'Pirates Bay' },
-  { world: 'dry', image: media('skydiver', 'The Sky Diver tower'), handle: '@heightsnotfears', caption: '80 feet, eyes open', ride: 'Sky Diver' },
+  { world: 'wet', image: media('piratesbay', 'Kids at Pirate Bay'), handle: '@little.splashers', caption: 'Pirate Bay crew', ride: 'Pirate Bay' },
+  { world: 'dry', image: media('skydiver', 'The Sky Diver tower'), handle: '@heightsnotfears', caption: '56 feet, eyes open', ride: 'Sky Diver' },
 ]
 
 export const occasions: Occasion[] = [
@@ -69,34 +71,49 @@ export const venues: Venue[] = [
 ]
 
 export const faqs: Faq[] = [
-  { q: 'What are the opening hours?', a: 'Gates open at 10:30 AM and rides start at 10:45 AM. Ticket counters close at 6:45 PM, rides run till 7:30 PM and the food court till 8 PM. Wet-O-Wild takes its last entry at 5 PM.' },
+  { q: 'What are the opening hours?', a: 'Gates open at 10:30 AM and rides start at 10:45 AM. Ticket counters close at 6:45 PM, rides run till 7:30 PM and the food court till 8 PM. Wet-O-Wild opens at 10:30 AM and takes its last entry at 5 PM.' },
   { q: 'Is the park open on holidays?', a: 'Yes, every day including Sundays and public holidays. The only closure is Dol Yatra (Holi).' },
   { q: 'Do children need a ticket?', a: 'Children under 80 cm tall enter free. Anyone 80 cm or taller needs a ticket at the standard price.' },
-  { q: 'What do the combo tickets include?', a: 'The Any Two Parks Combo (₹1,200) covers any two of Dry Park, Water Park and Snow Park on the same day. The Three Parks Combo (₹1,600) covers all three. The Bull Ride, Shoot the Bhoot, VR theatre and coin games are paid separately.' },
-  { q: 'Can I change my date?', a: 'Yes, free of charge until the day before your visit, from Manage booking or on WhatsApp. Tickets are not refundable.' },
+  { q: 'Why are tickets priced by height?', a: 'Tickets are priced by height, not age, so the rule is clear and the same for everyone.' },
+  { q: 'What is included with the Dry Park ticket?', a: 'All Dry Park rides are included. The Bull Ride is paid separately.' },
+  { q: 'What do the combo tickets include?', a: 'The Any Two Parks Combo (₹1,200) covers any two of Dry Park, Water Park and Snow Park on the same day. The Three Parks Combo (₹1,600) covers all three. The Bull Ride is paid separately.' },
+  { q: 'Do ticket prices go up at weekends?', a: 'No. Ticket prices are the same every day of the week.' },
+  { q: 'Are there discounts for students or senior citizens?', a: 'Senior citizens get ₹100 off. School groups of 25 or more students get 20% off with a letter from the school principal. There is no standard discount for individual students.' },
+  { q: 'Are there discounts for NGOs?', a: 'Yes. NGOs get 20% off park tickets with an official NGO letter.' },
+  { q: 'How much is the Annual Fun Card?', a: 'The Annual Fun Card costs ₹3,000.' },
+  { q: 'Can I change my date?', a: 'Yes, free of charge until midnight on the day before your visit. Online tickets are non-refundable and non-transferable.' },
   { q: 'Can I book for today?', a: 'Online booking closes the night before. You can still buy at the gate on the day.' },
-  { q: 'Where do I show my ticket?', a: 'Show the QR from WhatsApp, SMS or email at the gate. One QR lets your whole group in.' },
+  { q: 'Where do I show my ticket?', a: 'Show your booking confirmation, on your phone or printed, with a valid ID at the Online Booking Counter near the Main Gate to collect your wristbands.' },
+  { q: 'Is there parking?', a: 'Yes, for about 300 cars. Parking charges apply.' },
+  { q: 'Is there first aid in the park?', a: 'Yes. There are First Aid Centres at the Dry Park, the Water Park and the Snow Park.' },
 ]
 
 export const food: FoodOutlet[] = [
-  { name: 'Food court', where: 'Dry Park · 11 AM – 8 PM', blurb: 'Indian thalis, Chinese, South Indian and snacks. Thalis from ₹190.', tone: 'yellow' },
-  { name: 'Beach Café', where: 'Wet-O-Wild · 11 AM – 6 PM', blurb: 'Quick bites between slides, right by the pools.', tone: 'wet' },
-  { name: 'Burger Corner', where: 'Dry Park', blurb: 'Burgers and fries for the walk out.', tone: 'neutral' },
-  { name: 'Bowlers’ Den', where: 'Super Bowl · from 1 PM', blurb: 'Food and drinks served at the lanes.', tone: 'bowl' },
+  { name: 'Food Court', where: 'Dry Park · 11 AM – 8 PM', blurb: 'Seats up to 250. South Indian, Chinese, rolls, samosas and veg and non-veg thalis.', tone: 'yellow' },
+  { name: 'Beach Café', where: 'Wet-O-Wild · 11 AM – 6 PM', blurb: 'Pure vegetarian: chole bhature, chowmein, dosas and quick bites.', tone: 'wet' },
+  { name: 'Lakeside Café', where: 'By the lake', blurb: 'Indoor or open-air seating for a meal or a relaxed break.', tone: 'neutral' },
+  { name: 'Xpress Bytes', where: 'Fast food', blurb: 'Fast-food favourites in an outlet styled like an express train.', tone: 'yellow' },
+  { name: 'Momo Stop', where: 'In a double-decker bus', blurb: 'A quirky stop for a quick bite between rides.', tone: 'neutral' },
+  { name: 'Snow Café', where: 'Snow Park · near the exit', blurb: 'A place to pause after your time in the snow.', tone: 'wet' },
+  { name: 'Bowlers’ Den', where: 'Super Bowl · 1 – 9 PM', blurb: 'Restaurant and bar at the lanes.', tone: 'bowl' },
 ]
 
 export const tips: Tip[] = [
   { title: 'Book by the day before', body: 'Online booking closes the night before. Same-day tickets are sold at the gate.' },
+  { title: 'Collect your wristbands', body: 'Show your booking confirmation and a valid ID at the Online Booking Counter near the Main Gate.' },
   { title: 'Under 80 cm go free', body: '80 cm and taller pay the standard price. We measure at the gate.' },
   { title: 'One entry per ticket', body: 'Re-entry isn’t allowed, so bring everything you need.' },
   { title: 'For Wet-O-Wild', body: 'Lockers and swimwear are available to rent inside.' },
+  { title: 'Parking', body: 'Space for about 300 cars. Parking charges apply.' },
+  { title: 'First aid', body: 'First Aid Centres at the Dry Park, the Water Park and the Snow Park.' },
   { title: 'No colours', body: 'Carrying or wearing colours isn’t allowed in the park.' },
   { title: 'Buy only official tickets', body: 'This site, our gate, District or Yatri Sathi. Never from touts outside.' },
 ]
 
 export const routes: Route[] = [
-  { title: 'By Metro', body: 'Salt Lake Sector V (Green Line) is closest: about 20 minutes on foot or a short auto ride. Karunamoyee is around 2 km away.' },
-  { title: 'By car', body: 'Parking is available on site. Search "Nicco Park, Jheel Meel, Sector IV" in your maps app.' },
+  { title: 'By Metro', body: 'The nearest Green Line stations are Nalban, Salt Lake Sector V and Karunamoyee. Sector V is about 20 minutes on foot and Karunamoyee is around 2 km away. Autos, totos and cabs run from all three.' },
+  { title: 'By train', body: 'From Howrah or Sealdah, continue by taxi, app cab or bus. On suburban trains, get off at Bidhannagar Road and take an auto or cab.' },
+  { title: 'By car', body: 'Take EM Bypass or Salt Lake Bypass towards Sector IV and follow directions to Jheel Meel, HM Block. Parking for about 300 cars; charges apply.' },
   { title: 'By cab or Yatri Sathi', body: 'Ask for the Nicco Park main gate. Yatri Sathi users can book park tickets in the same app.' },
 ]
 
@@ -120,12 +137,12 @@ export const heroSlides: HeroSlide[] = [
   {
     id: 'brand',
     tab: 'Nicco Park',
-    eyebrow: 'Salt Lake, Kolkata · Since 1991',
+    eyebrow: '40 Acre Blockbuster · Since 1991',
     title: 'Ride. Splash. Strike.',
-    body: "Kolkata's biggest day out. India's biggest wooden roller coaster, a six-acre water park and neon bowling lanes, all through one gate.",
+    body: 'Big rides, cool splashes, snowy adventures and neon bowling lanes. Eastern India’s first and largest amusement park, across 40 acres in Salt Lake.',
     image: media('cyclone', 'Riders on the Cyclone wooden roller coaster'),
     tone: 'ink',
-    price: 'Tickets from ₹480',
+    price: 'Tickets from ₹600',
     cta: { label: 'Pick your date', href: '/book' },
     secondary: { label: 'Explore the worlds', href: '/worlds/dry-park' },
   },
@@ -147,7 +164,7 @@ export const heroSlides: HeroSlide[] = [
     tab: 'New Year',
     eyebrow: 'Coming up · 25 Dec – 1 Jan',
     title: 'Christmas & New Year at Nicco',
-    body: 'Festive days at the park and our busiest week of the year. Book your date now and walk straight in with your QR.',
+    body: 'Festive days at the park and our busiest week of the year. Book your date now and skip the ticket queue.',
     image: media('event2', 'Evening celebration on the park lawns'),
     tone: 'alert',
     badge: 'Book early',
@@ -172,7 +189,7 @@ export const heroSlides: HeroSlide[] = [
     tab: 'Super Bowl',
     eyebrow: 'Super Bowl nights',
     title: 'Strike under the neon',
-    body: 'Four lanes, pool tables and air hockey, with DJ music till 10 PM at weekends.',
+    body: 'Bowling, pool tables and air hockey under one roof, with music, a dance floor and weekend DJ sessions.',
     image: media('bowl15', 'Neon-lit bowling lanes at Nicco Super Bowl'),
     tone: 'bowl',
     price: '₹250 a game',
@@ -184,7 +201,7 @@ export const heroSlides: HeroSlide[] = [
     tab: 'Snow Park',
     eyebrow: 'Now open',
     title: 'Snow Park is open',
-    body: 'Real snow in Kolkata, all year round. Book Snow Park alone, or add it to a combo with the rides and Wet-O-Wild.',
+    body: 'Kolkata’s largest snow park: snow slides, rock climbing, a Snow Merry-Go-Round and a disco zone. Book it alone or in a combo.',
     tone: 'snow',
     badge: 'New',
     price: 'Snow Park ₹600',

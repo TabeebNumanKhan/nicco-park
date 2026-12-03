@@ -13,8 +13,8 @@ export const siteSettings: SiteSettings = {
   hours: [
     { label: 'Gates & ticket counters', value: '10:30 AM – 6:45 PM', tone: 'dry' },
     { label: 'Dry Park rides', value: '10:45 AM – 7:30 PM', tone: 'dry' },
-    { label: 'Wet-O-Wild (last entry 5 PM)', value: '11:00 AM – 6:00 PM', tone: 'wet' },
-    { label: 'Super Bowl (weekends till 10)', value: '1:00 – 9:00 PM', tone: 'bowl' },
+    { label: 'Wet-O-Wild (last entry 5 PM)', value: '10:30 AM – 6:00 PM', tone: 'wet' },
+    { label: 'Super Bowl', value: '1:00 – 9:00 PM', tone: 'bowl' },
     { label: 'Food court', value: '11:00 AM – 8:00 PM', tone: 'neutral' },
   ],
   alerts: [

@@ -59,6 +59,7 @@ export function BookFlow() {
   }, [ready, days, params, cart.date, setCart, tickets])
 
   const idx = ORDER.indexOf(step)
+  const hasStudentPrice = tickets.some((tk) => tk.studentPrice)
   const choose = Math.min(priced.ticket?.choose ?? 0, PARKS.length)
   const sel = cart.date ? fromISODate(cart.date) : null
   const selCrowd = useMemo(() => days.find((d) => d.date === cart.date)?.crowd ?? 'plenty', [days, cart.date])
@@ -230,7 +231,7 @@ export function BookFlow() {
                       <p className="mt-2 text-[13px] text-ink-2">{t('Tap a park to swap it in. Both parks are for the same day.')}</p>
                     </fieldset>
                   )}
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  <div className={'mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 ' + (hasStudentPrice ? 'xl:grid-cols-3' : '')}>
                     <div className="flex items-center justify-between gap-3 rounded-[18px] border border-line px-4 py-3">
                       <span>
                         <strong className="block">{t('Guests')}</strong>
@@ -245,6 +246,7 @@ export function BookFlow() {
                       </span>
                       <Stepper value={cart.littleOnes} onChange={(n) => setCart({ littleOnes: n })} max={10} label={t('Little ones')} />
                     </div>
+                    {hasStudentPrice && (
                     <button
                       type="button"
                       role="switch"
@@ -263,6 +265,7 @@ export function BookFlow() {
                         <span className={'absolute top-[3px] size-[22px] rounded-full bg-white transition-all ' + (cart.student ? 'left-[23px]' : 'left-[3px]')} />
                       </span>
                     </button>
+                    )}
                   </div>
                   <div className="mt-5 flex justify-end">
                     <button type="button" onClick={() => go('extras')} className="min-h-14 w-full rounded-2xl bg-ink px-8 font-bold text-white sm:w-auto">

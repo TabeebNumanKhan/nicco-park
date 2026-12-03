@@ -199,7 +199,7 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
               ))}
             </div>
             <div className="flex w-full flex-wrap items-center gap-3 md:w-auto">
-              <span className="text-muted">{t('Open 1–9 PM weekdays, till 10 PM weekends')}</span>
+              <span className="text-muted">{t('Open 1–9 PM, with weekend DJ sessions')}</span>
               <SiteLink href="/worlds/super-bowl#lane" className="inline-flex min-h-14 w-full items-center justify-center rounded-2xl bg-bowl px-7 font-bold text-white sm:w-auto">
                 {t('Book a lane')}
               </SiteLink>

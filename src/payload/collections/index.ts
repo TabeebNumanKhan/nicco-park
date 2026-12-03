@@ -184,7 +184,7 @@ export const Pages: CollectionConfig = {
 
 const offerCategories = [
   { label: 'Families', value: 'families' },
-  { label: 'Students', value: 'students' },
+  { label: 'Schools', value: 'students' },
   { label: 'With ID', value: 'id' },
   { label: 'Seasonal', value: 'season' },
 ]

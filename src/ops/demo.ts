@@ -44,7 +44,7 @@ export async function seedOpsDemo(catalog: Catalog, log: (m: string) => void = (
       ticket,
       guests: 1 + Math.floor(r() * 5),
       littleOnes: r() < 0.3 ? 1 : 0,
-      student: extra.student ?? (r() < 0.18),
+      student: extra.student ?? false,
       extras: { bowl: r() < 0.12 ? 1 + Math.floor(r() * 2) : 0, pool: r() < 0.06 ? 1 : 0, meal: r() < 0.1 ? 2 : 0 },
       laneSlot: Math.floor(r() * Math.max(1, catalog.laneTimes.length)),
     }
@@ -77,7 +77,7 @@ export async function seedOpsDemo(catalog: Catalog, log: (m: string) => void = (
   /* Two A/B tests on offer landing pages. B converts better on Fun Fest; Students is a near tie. */
   const tests: { campaign: string; rate: Record<string, number>; visitors: number; student?: boolean }[] = [
     { campaign: 'offer:fun-fest', rate: { a: 0.028, b: 0.043 }, visitors: 1400 },
-    { campaign: 'offer:student-offer', rate: { a: 0.035, b: 0.037 }, visitors: 900, student: true },
+    { campaign: 'offer:school-groups', rate: { a: 0.035, b: 0.037 }, visitors: 900 },
   ]
   for (const tst of tests) {
     for (const variant of ['a', 'b']) {

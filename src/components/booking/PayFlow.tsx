@@ -90,7 +90,7 @@ export function PayFlow() {
               <h1 id="ok-h" className="display mt-4 text-[clamp(40px,8vw,84px)] leading-[0.9]">
                 {t("You're going to Nicco Park!")}
               </h1>
-              <p className="mt-4 max-w-[520px] text-lg text-subtle">{t("One QR lets your whole group in. Show it at the gate, no counter or wristband queue.")}</p>
+              <p className="mt-4 max-w-[520px] text-lg text-subtle">{t("Show this confirmation with a valid ID at the Online Booking Counter near the Main Gate to collect your wristbands.")}</p>
               {/* One per row on phones, so long Bengali/Hindi labels never squeeze into three lines. */}
               <div className="mt-6 grid gap-2 min-[480px]:grid-cols-2 sm:flex sm:flex-wrap">
                 {[

@@ -23,7 +23,7 @@ const THEME: Record<Offer['theme'], { card: string; btn: string; chip: string }>
 const FILTERS = [
   { id: 'all', label: 'All' },
   { id: 'families', label: 'Families' },
-  { id: 'students', label: 'Students' },
+  { id: 'students', label: 'Schools' },
   { id: 'id', label: 'With ID' },
   { id: 'season', label: 'Seasonal' },
 ] as const

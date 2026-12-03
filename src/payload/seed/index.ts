@@ -211,14 +211,14 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
     students: { url: '/images/watercoaster.jpg', alt: 'Rider on the Water Coaster' },
     season: { url: '/images/wavepool.jpg', alt: 'The wave pool' },
     id: { url: '/images/eiffel.jpg', alt: 'Eiffel Tower replica' },
-    families: { url: '/images/piratesbay.jpg', alt: 'Kids at Pirates Bay' },
+    families: { url: '/images/piratesbay.jpg', alt: 'Kids at Pirate Bay' },
   }
   const offerIds: (number | string)[] = []
   for (const [i, o] of offers.entries()) {
     const image = await mediaId(OFFER_IMAGE[o.category])
     const variants = [{ key: 'a', name: 'Offer name as headline', weight: 50, headline: o.name, subhead: o.terms, image, tone: 'coral', ctaLabel: o.cta.label, ctaHref: o.cta.href }]
     // Two live offers start with an A/B test so the dashboard has something to show.
-    if (o.name === 'Student offer' || o.name === 'Fun Fest')
+    if (o.name === 'School groups' || o.name === 'Fun Fest')
       variants.push({ key: 'b', name: 'Deal as headline', weight: 50, headline: o.deal, subhead: o.terms, image, tone: 'yellow', ctaLabel: o.cta.label, ctaHref: o.cta.href })
     const offerDoc = await create('offers', {
       name: o.name,
@@ -352,8 +352,8 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
     slug: 'home',
     layout: homeLayout({ slides, mosaic, videoPoster: (await mediaId({ url: '/images/hero.jpg', alt: 'Aerial view of the park' })) ?? undefined, ticker: TICKER, highlights: eventIds.filter((_, i) => highlightNames.has(events[i].name)), crews: crewIds }),
     meta: {
-      title: 'Nicco Park — Ride. Splash. Strike.',
-      description: "Kolkata's biggest day out: the Dry Park, Wet-O-Wild water park, Super Bowl bowling and Snow Park. Book tickets online from ₹480.",
+      title: 'Nicco Park Kolkata | Amusement, Water & Snow Park',
+      description: 'Discover Nicco Park, Kolkata’s 40-acre amusement destination. Enjoy thrilling rides, water slides, Snow Park adventures, bowling and family fun. Plan your visit.',
     },
   })
 
@@ -408,9 +408,17 @@ export async function syncTranslations(payload: Payload) {
 export async function seedAbout(payload: Payload, brandSlide: AnyObj, create?: (c: string, d: AnyObj) => Promise<unknown>) {
   const exists = await payload.count({ collection: 'pages', where: { slug: { equals: 'about' } } })
   if (exists.totalDocs) return
-  const slide = { ...brandSlide, tab: 'Nicco Park', title: 'About us', isBrandHeadline: false, price: undefined, badge: undefined, secondary: { label: 'Plan your visit', href: '/plan' }, cta: { label: 'Buy tickets', href: '/book' } }
+  const slide = { ...brandSlide, tab: 'Nicco Park', eyebrow: 'Creating memories since 1991', title: 'About us', body: 'Established on 13 October 1991, Nicco Park has been a landmark for entertainment and recreation in Eastern India for more than three decades: a 40-acre destination in Salt Lake, Kolkata, with rides, attractions and experiences for visitors of all ages.', isBrandHeadline: false, price: undefined, badge: undefined, secondary: { label: 'Plan your visit', href: '/plan' }, cta: { label: 'Buy tickets', href: '/book' } }
   delete (slide as AnyObj).id
-  const data = { title: 'About us', slug: 'about', layout: aboutLayout({ slide }) }
+  const data = {
+    title: 'About us',
+    slug: 'about',
+    layout: aboutLayout({ slide }),
+    meta: {
+      title: 'About Nicco Park | Kolkata’s 40-Acre Blockbuster',
+      description: 'Discover the story of Nicco Park, a landmark entertainment destination in Salt Lake, Kolkata, bringing rides, attractions and family experiences together since 1991.',
+    },
+  }
   if (create) await create('pages', data)
   else await payload.create({ collection: 'pages', data: { ...data, _status: 'published' } as never, context: CTX })
 }

@@ -238,7 +238,7 @@ export interface Page {
                    */
                   image?: (number | null) | Media;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹480".
+                   * Shown on the round sticker, e.g. "Tickets from ₹600".
                    */
                   price?: string | null;
                   cta: {
@@ -2229,7 +2229,7 @@ export interface Offer {
                      */
                     image?: (number | null) | Media;
                     /**
-                     * Shown on the round sticker, e.g. "Tickets from ₹480".
+                     * Shown on the round sticker, e.g. "Tickets from ₹600".
                      */
                     price?: string | null;
                     cta: {
@@ -4217,7 +4217,7 @@ export interface Event {
                      */
                     image?: (number | null) | Media;
                     /**
-                     * Shown on the round sticker, e.g. "Tickets from ₹480".
+                     * Shown on the round sticker, e.g. "Tickets from ₹600".
                      */
                     price?: string | null;
                     cta: {
@@ -6141,7 +6141,7 @@ export interface Section {
                    */
                   image?: (number | null) | Media;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹480".
+                   * Shown on the round sticker, e.g. "Tickets from ₹600".
                    */
                   price?: string | null;
                   cta: {
@@ -8172,7 +8172,7 @@ export interface World {
                    */
                   image?: (number | null) | Media;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹480".
+                   * Shown on the round sticker, e.g. "Tickets from ₹600".
                    */
                   price?: string | null;
                   cta: {

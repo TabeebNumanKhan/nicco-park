@@ -148,7 +148,7 @@ export function Account() {
           <div className="relative flex flex-col items-center gap-3 rounded-[24px] bg-yellow p-5 md:p-7">
             <QrCode label={t("Entry QR code")} seed={3} className="w-full max-w-[220px]" />
             <p className="text-lg font-bold">{t("Scan at any gate")}</p>
-            <p className="border-t-2 border-dashed border-ink/40 pt-3 text-center text-[15px]">{t("One QR for the whole group: rides, Wet-O-Wild and your Super Bowl lane.")}</p>
+            <p className="border-t-2 border-dashed border-ink/40 pt-3 text-center text-[15px]">{t("Show this with a valid ID at the Online Booking Counter to collect your wristbands.")}</p>
           </div>
         </section>
 
@@ -170,15 +170,15 @@ export function Account() {
             <p className="mt-3 text-sm text-[#E2D3FF]">{t("Topped up by UPI in seconds. Works on your existing RFID card too.")}</p>
           </div>
           <div className="rounded-[24px] bg-white p-5 md:p-7">
-            <h2 className="display text-[32px]">{t("Annual Fun Ticket")}</h2>
-            <p className="mt-2 text-muted">{t("You've visited 3 times this year. Regulars save with one pass for the Dry Park and Wet-O-Wild.")}</p>
+            <h2 className="display text-[32px]">{t("Annual Fun Card")}</h2>
+            <p className="mt-2 text-muted">{t("You've visited 3 times this year. Regulars save with the Annual Fun Card.")}</p>
             <div aria-hidden="true" className="mt-4 grid grid-cols-4 gap-1.5">
               {[1, 1, 1, 0].map((v, i) => (
                 <span key={i} className={'h-2 rounded-full ' + (v ? 'bg-dry' : 'bg-line')} />
               ))}
             </div>
             <SiteLink href="/offers" className="mt-4 inline-flex min-h-12 items-center rounded-xl border-2 border-ink px-4 font-bold">
-              {t("See the pass")}
+              {t("See the card")}
             </SiteLink>
           </div>
           <div className="rounded-[24px] bg-snow-soft p-5 text-snow-ink md:p-7">

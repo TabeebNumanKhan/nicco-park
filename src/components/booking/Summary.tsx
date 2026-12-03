@@ -62,7 +62,7 @@ export function Summary({ cta = true }: { cta?: boolean }) {
           </SiteLink>
         )}
         <ul className="mt-1 flex flex-col gap-2 text-sm text-ink-2">
-          {['QR ticket on WhatsApp. No wristband queue.', 'Change your date free until the day before', 'Official Nicco Park price. No hidden fees.'].map((x) => (
+          {['Booking confirmation on WhatsApp in seconds', 'Change your date free until the day before', 'Official Nicco Park price. No hidden fees.'].map((x) => (
             <li key={x} className="flex gap-2">
               <Check size={16} strokeWidth={2.6} className="mt-0.5 flex-none text-dry" aria-hidden="true" />
               {t(x)}

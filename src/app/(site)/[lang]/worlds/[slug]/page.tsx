@@ -26,11 +26,32 @@ export async function generateStaticParams() {
 
 type Params = Promise<{ lang: string; slug: string }>
 
+/** Search titles and descriptions for each world. */
+const WORLD_SEO: Record<string, { title: string; description: string }> = {
+  dry: {
+    title: 'Dry Park Rides in Kolkata | Nicco Park',
+    description: 'Explore 29+ rides and attractions at Nicco Park’s Dry Park in Kolkata, from thrilling roller coasters to family rides and fun for children.',
+  },
+  wet: {
+    title: 'Water Park in Kolkata | Wet-O-Wild at Nicco Park',
+    description: 'Make a splash at Wet-O-Wild, Nicco Park’s water park in Kolkata. Explore water slides, a wave pool, Rain Dance and family water attractions.',
+  },
+  snow: {
+    title: 'Snow Park in Kolkata | Nicco Park Snow Experience',
+    description: 'Experience indoor snow fun at Nicco Park’s Snow Park in Kolkata. Enjoy snow slides, rock climbing, a Snow Merry-Go-Round and winter-themed photo spots.',
+  },
+  bowl: {
+    title: 'Bowling & Indoor Games in Kolkata | Nicco Super Bowl',
+    description: 'Play bowling, pool and air hockey at Nicco Super Bowl in Kolkata. Explore indoor games, food, music and venues for parties and group outings.',
+  },
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { lang, slug } = await params
   const t = await getT(isLang(lang) ? lang : 'en')
   const world = await getWorld(slug as WorldSlug, lang as Lang)
-  return world ? { title: t(world.name), description: t(world.lede), alternates: alternates(`/worlds/${world.slug}`, isLang(lang) ? lang : 'en') } : {}
+  const seo = WORLD_SEO[world?.key ?? '']
+  return world ? { title: seo ? { absolute: t(seo.title) } : t(world.name), description: seo ? t(seo.description) : t(world.lede), alternates: alternates(`/worlds/${world.slug}`, isLang(lang) ? lang : 'en') } : {}
 }
 
 export default async function WorldPage({ params }: { params: Params }) {
@@ -142,13 +163,13 @@ export default async function WorldPage({ params }: { params: Params }) {
         </section>
       )}
 
-      {world.key === 'snow' && world.comingSoon && (
-        <section aria-labelledby="sn-h" className="wrap grid gap-4 pt-12 md:grid-cols-[1.4fr_1fr] md:pt-16">
+      {world.key === 'snow' && (
+        <section aria-labelledby="sn-h" className={'wrap grid gap-4 pt-12 md:pt-16 ' + (world.comingSoon ? 'md:grid-cols-[1.4fr_1fr]' : '')}>
           <div className="rounded-[24px] bg-snow-soft p-5 text-snow-ink md:rounded-[28px] md:p-8">
             <h2 id="sn-h" className="display mb-4 text-[32px] md:text-[44px]">
-              {t("What we're planning")}
+              {t(world.comingSoon ? "What we're planning" : "Inside Snow Park")}
             </h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className={'grid gap-3 sm:grid-cols-2 ' + (world.comingSoon ? '' : 'lg:grid-cols-3')}>
               {plans.map((p) => (
                 <div key={p.title} className="rounded-2xl bg-white p-4">
                   <strong className="block text-lg">{t(p.title)}</strong>
@@ -157,7 +178,7 @@ export default async function WorldPage({ params }: { params: Params }) {
               ))}
             </div>
           </div>
-          <Waitlist />
+          {world.comingSoon && <Waitlist />}
         </section>
       )}
 
